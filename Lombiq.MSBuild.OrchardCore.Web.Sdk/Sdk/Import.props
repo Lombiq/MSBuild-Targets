@@ -1,0 +1,6 @@
+<Project>
+  <Import Project="$(MSBuildThisFileDirectory)../../Lombiq.MSBuild.Base.Sdk/Sdk/Import.props" />
+  <Import Project="$(MSBuildThisFileDirectory)Core.props" />
+  <!-- Not using the <Sdk> element here, because that would also import the Web SDK's targets before the project body. -->
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk.Web" />
+</Project>
