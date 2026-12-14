@@ -18,7 +18,7 @@
 
   <Import Project="$(MSBuildThisFileDirectory)LibManIntegration.props" Condition="'$(UseLibMan)' == 'true'" />
   
-  <ItemGroup>
+  <ItemGroup Condition="'$(IsPackable)' != 'false'">
     <None Include="Readme.md" Condition="Exists('Readme.md')" />
     <None Include="..\Readme.md" Condition="!Exists('Readme.md') AND Exists('..\Readme.md')" />
     <None Include="NuGetIcon.png" Pack="true" PackagePath="" Condition="Exists('NuGetIcon.png')" />

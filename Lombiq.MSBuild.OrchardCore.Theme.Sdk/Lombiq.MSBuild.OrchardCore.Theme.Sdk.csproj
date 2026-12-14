@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <Title>Lombiq MSBuild SDK - Orchard Core Theme</Title>
-    <Description>MSBuild SDK for Orchard Core themes.</Description>
+    <Description>MSBuild SDK for Orchard Core themes. See the project website for detailed documentation.</Description>
     <PackageProjectUrl>https://github.com/Lombiq/MSBuild-Targets/blob/dev/Lombiq.MSBuild.OrchardCore.Theme.Sdk/Readme.md</PackageProjectUrl>
   </PropertyGroup>
 

@@ -45,7 +45,7 @@ You can mix the latter two approaches if you need to support both NuGet and subm
 
 ## Common Features
 
-All of our MSBuild SDK projects share these features and configurations:
+Our MSBuild SDK projects share these features and configurations. The packaging assets and NuGet metadata defaults below only apply when `IsPackable` isn't `false`; the [Web SDK](../Lombiq.MSBuild.OrchardCore.Web.Sdk/Readme.md) defaults it to `false` because web apps aren't NuGet packages.
 
 - Link and pack _Readme.md_ and _NuGetIcon.png_ files, if they exist.
 - Link and pack _../Readme.md_ as _Readme.md_ if it doesn't exist in the project directory. This is useful for the primary project of a repository.
