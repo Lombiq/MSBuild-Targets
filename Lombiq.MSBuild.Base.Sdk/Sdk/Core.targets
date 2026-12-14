@@ -14,5 +14,22 @@
     <PackageLicenseExpression>BSD-3-Clause</PackageLicenseExpression>
   </PropertyGroup>
 
+  <!-- Security Updates for Orchard Core - make sure to check if these are still necessary. These are in a targets file so
+       that they're skipped if the project already references the package, e.g. with a higher version. -->
+  <ItemGroup Condition="'$(ManagePackageVersionsCentrally)' != 'true'">
+    <PackageReference Include="HtmlSanitizer" Version="9.2.1039" NoWarn="NU1510"
+      Condition="'@(PackageReference->WithMetadataValue('Identity', 'HtmlSanitizer'))' == ''" />
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" NoWarn="NU1510"
+      Condition="'@(PackageReference->WithMetadataValue('Identity', 'Microsoft.Bcl.Cryptography'))' == ''" />
+    <PackageReference Include="Microsoft.Identity.Web" Version="4.16.1" NoWarn="NU1510"
+      Condition="'@(PackageReference->WithMetadataValue('Identity', 'Microsoft.Identity.Web'))' == ''" />
+    <PackageReference Include="MySqlConnector" Version="2.6.2" NoWarn="NU1510"
+      Condition="'@(PackageReference->WithMetadataValue('Identity', 'MySqlConnector'))' == ''" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.15" NoWarn="NU1510"
+      Condition="'@(PackageReference->WithMetadataValue('Identity', 'System.Security.Cryptography.Pkcs'))' == ''" />
+    <PackageReference Include="System.Security.Cryptography.Xml" Version="10.0.15" NoWarn="NU1510"
+      Condition="'@(PackageReference->WithMetadataValue('Identity', 'System.Security.Cryptography.Xml'))' == ''" />
+  </ItemGroup>
+
   <Import Project="$(MSBuildThisFileDirectory)LibManIntegration.targets" Condition="'$(UseLibMan)' == 'true'" />
 </Project>

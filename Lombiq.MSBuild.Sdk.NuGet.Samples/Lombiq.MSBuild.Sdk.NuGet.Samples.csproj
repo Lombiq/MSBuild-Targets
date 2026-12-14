@@ -1,4 +1,4 @@
-﻿<Project Sdk="Lombiq.MSBuild.OrchardCore.Module.Sdk/2.1.1-alpha.3.osoe-1308">
+﻿<Project Sdk="Lombiq.MSBuild.OrchardCore.Module.Sdk/2.1.2-alpha.5.osoe-1344">
 
   <PropertyGroup>
     <IsLombiqProject>true</IsLombiqProject>
