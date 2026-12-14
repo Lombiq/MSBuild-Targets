@@ -5,8 +5,9 @@
     <DefaultItemExcludes>$(DefaultItemExcludes);.git*</DefaultItemExcludes>
     <OrchardCoreVersion Condition="'$(OrchardCoreVersion)' == '' AND '$(ManagePackageVersionsCentrally)' != 'true'">3.0.1</OrchardCoreVersion>
     <UseLibMan Condition="'$(UseLibMan)' == '' AND Exists('libman.json') AND !Exists('.disable-libman')">true</UseLibMan>
+    <Nullable Condition="'$(Condition)' == ''">enable</Nullable>
   </PropertyGroup>
-  
+
   <PropertyGroup>
     <PackageVersionLombiqHelpfulLibraries Condition="'$(PackageVersionLombiqHelpfulLibraries)' == ''"
       >13.1.0</PackageVersionLombiqHelpfulLibraries>
@@ -17,7 +18,7 @@
   </PropertyGroup>
 
   <Import Project="$(MSBuildThisFileDirectory)LibManIntegration.props" Condition="'$(UseLibMan)' == 'true'" />
-  
+
   <ItemGroup Condition="'$(IsPackable)' != 'false'">
     <None Include="Readme.md" Condition="Exists('Readme.md')" />
     <None Include="..\Readme.md" Condition="!Exists('Readme.md') AND Exists('..\Readme.md')" />
