@@ -1,0 +1,33 @@
+<!-- NuGetAuditMode is treated as local so that the value below wins over a global property, like the
+     -p:NuGetAuditMode=direct switch passed by Lombiq GitHub Actions to every build. -->
+<Project TreatAsLocalProperty="NuGetAuditMode">
+  <PropertyGroup>
+    <LombiqSdkName>OrchardCore.Web</LombiqSdkName>
+    <AspNetCoreHostingModel Condition="'$(AspNetCoreHostingModel)' == ''">InProcess</AspNetCoreHostingModel>
+    <!-- Web apps are what's deployed, so their full dependency graph is audited, including transitive packages. -->
+    <NuGetAuditMode>all</NuGetAuditMode>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="OrchardCore.Application.Cms.Targets">
+      <Version Condition="'$(ManagePackageVersionsCentrally)' != 'true'">$(OrchardCoreVersion)</Version>
+    </PackageReference>
+    <PackageReference Include="OrchardCore.Logging.NLog">
+      <Version Condition="'$(ManagePackageVersionsCentrally)' != 'true'">$(OrchardCoreVersion)</Version>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(FromNuGet)' != 'true'">
+    <ProjectReference Include="$(LombiqSolutionRootPath)/test/Lombiq.UITestingToolbox/Lombiq.Tests.UI.AppExtensions/Lombiq.Tests.UI.AppExtensions.csproj" />
+    <ProjectReference Include="$(LombiqSolutionRootPath)/test/Lombiq.UITestingToolbox/Lombiq.Tests.UI.Shortcuts/Lombiq.Tests.UI.Shortcuts.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(FromNuGet)' == 'true'">
+    <PackageReference Include="Lombiq.Tests.UI.AppExtensions">
+      <Version Condition="'$(ManagePackageVersionsCentrally)' != 'true'">$(PackageVersionLombiqTestsUI)</Version>
+    </PackageReference>
+    <PackageReference Include="Lombiq.Tests.UI.Shortcuts">
+      <Version Condition="'$(ManagePackageVersionsCentrally)' != 'true'">$(PackageVersionLombiqTestsUI)</Version>
+    </PackageReference>
+  </ItemGroup>
+</Project>

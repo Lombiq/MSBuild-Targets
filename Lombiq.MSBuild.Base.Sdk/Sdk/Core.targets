@@ -1,5 +1,5 @@
 <Project>
-  <PropertyGroup Condition="'$(IsLombiqProject)' == 'true'">
+  <PropertyGroup Condition="'$(IsLombiqProject)' == 'true' AND '$(IsPackable)' != 'false'">
     <Authors Condition="'$(Authors)' == ''">Lombiq Technologies</Authors>
     <CopyrightYear Condition="'$(CopyrightYear)' == ''">20XX</CopyrightYear>
     <Copyright Condition="'$(Copyright)' == ''">Copyright © $(CopyrightYear), Lombiq Technologies Ltd.</Copyright>
@@ -10,9 +10,28 @@
   </PropertyGroup>
   
   <!-- Must be separate, because PackageLicenseExpression can't accept a Condition attribute. -->
-  <PropertyGroup Condition="'$(IsLombiqProject)' == 'true' AND '$(PackageLicenseExpression)' == ''">
+  <PropertyGroup Condition="'$(IsLombiqProject)' == 'true' AND '$(IsPackable)' != 'false' AND '$(PackageLicenseExpression)' == ''">
     <PackageLicenseExpression>BSD-3-Clause</PackageLicenseExpression>
   </PropertyGroup>
+
+  <!-- These conditional PackageReferences add security pins only if the project doesn't already reference the package.
+       They're in a targets file so project-level references have already been evaluated; unconditional references
+       could cause package downgrade errors when a project intentionally uses a higher version. Check periodically
+       whether these security updates for Orchard Core are still necessary. -->
+  <ItemGroup Condition="'$(ManagePackageVersionsCentrally)' != 'true'">
+    <PackageReference Include="HtmlSanitizer" Version="9.2.1039" NoWarn="NU1510"
+      Condition="'@(PackageReference->WithMetadataValue('Identity', 'HtmlSanitizer'))' == ''" />
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" NoWarn="NU1510"
+      Condition="'@(PackageReference->WithMetadataValue('Identity', 'Microsoft.Bcl.Cryptography'))' == ''" />
+    <PackageReference Include="Microsoft.Identity.Web" Version="4.16.1" NoWarn="NU1510"
+      Condition="'@(PackageReference->WithMetadataValue('Identity', 'Microsoft.Identity.Web'))' == ''" />
+    <PackageReference Include="MySqlConnector" Version="2.6.2" NoWarn="NU1510"
+      Condition="'@(PackageReference->WithMetadataValue('Identity', 'MySqlConnector'))' == ''" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.15" NoWarn="NU1510"
+      Condition="'@(PackageReference->WithMetadataValue('Identity', 'System.Security.Cryptography.Pkcs'))' == ''" />
+    <PackageReference Include="System.Security.Cryptography.Xml" Version="10.0.15" NoWarn="NU1510"
+      Condition="'@(PackageReference->WithMetadataValue('Identity', 'System.Security.Cryptography.Xml'))' == ''" />
+  </ItemGroup>
 
   <Import Project="$(MSBuildThisFileDirectory)LibManIntegration.targets" Condition="'$(UseLibMan)' == 'true'" />
 </Project>
