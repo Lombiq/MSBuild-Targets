@@ -10,6 +10,3 @@ It configures the following:
 - References the `OrchardCore.Application.Cms.Targets` and `OrchardCore.Logging.NLog` packages, using the `OrchardCoreVersion` property as the version (unless central package management is used).
 - References the `Lombiq.Tests.UI.AppExtensions` and `Lombiq.Tests.UI.Shortcuts` projects of the [UI Testing Toolbox](https://github.com/Lombiq/UI-Testing-Toolbox), so the app can be UI tested. When imported via _Import.props_, these are project references to the _test/Lombiq.UITestingToolbox_ submodule; otherwise they're package references.
 - Sets `NuGetAuditMode` to `all`, so NuGet audits the transitive dependencies too, since these are what's deployed with the app. This value takes precedence over a global property, such as the `-p:NuGetAuditMode=direct` switch passed by [Lombiq GitHub Actions](https://github.com/Lombiq/GitHub-Actions). Override `NuGetAuditMode` in your project file if you need to.
-
-> [!IMPORTANT]
-> Unlike our other SDKs, the _Import.props_ file of this one doesn't use the `<Sdk>` element, so it must always be paired with _Import.targets_ at the end of the project file. That's where the targets of `Microsoft.NET.Sdk.Web` are imported, after the project's own properties and items.
