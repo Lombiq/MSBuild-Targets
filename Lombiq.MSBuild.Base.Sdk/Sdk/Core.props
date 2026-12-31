@@ -3,7 +3,7 @@
     <IsLombiqProject Condition="$(MSBuildProjectName.StartsWith('Lombiq.'))">true</IsLombiqProject>
     <LombiqSdkName>Base</LombiqSdkName>
     <DefaultItemExcludes>$(DefaultItemExcludes);.git*</DefaultItemExcludes>
-    <OrchardCoreVersion Condition="'$(OrchardCoreVersion)' == '' AND '$(ManagePackageVersionsCentrally)' != 'true'">3.0.1</OrchardCoreVersion>
+    <OrchardCoreVersion Condition="'$(OrchardCoreVersion)' == '' AND '$(ManagePackageVersionsCentrally)' != 'true'">3.0.2</OrchardCoreVersion>
     <UseLibMan Condition="'$(UseLibMan)' == '' AND Exists('libman.json') AND !Exists('.disable-libman')">true</UseLibMan>
   </PropertyGroup>
   
